@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overdub — Mapper</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      color: #ffffff;
+      font-family: "IBM Plex Mono", monospace;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    body.ui-hidden { cursor: none; }
+
+    #player {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #quad {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+      background: transparent;
+      will-change: transform;
+      z-index: 5;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    body.is-blackout #quad { opacity: 0; }
+
+    #stage {
+      display: block;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+
+    #guide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    body.show-guide #guide { opacity: 1; }
+    body.ui-hidden #guide { opacity: 0; }
+
+    #callout-layer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 7;
+      opacity: 1;
+      transition: opacity 0.8s ease;
+    }
+
+    body.is-blackout #callout-layer,
+    body.hide-callouts #callout-layer,
+    body.hide-all-text #callout-layer { opacity: 0 !important; }
+
+    #side-hud {
+      position: fixed;
+      z-index: 7;
+      pointer-events: none;
+      width: 176px;
+      opacity: 1;
+      transition: opacity 0.8s ease;
+    }
+
+    body.is-blackout #side-hud,
+    body.hide-all-text #side-hud { opacity: 0 !important; }
+
+    #year-display {
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 14px;
+    }
+
+    .legend-rule {
+      width: 28px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.22);
+      margin-bottom: 12px;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.36);
+      line-height: 1.35;
+    }
+
+    .legend-row { display: flex; align-items: center; gap: 8px; }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .legend-dot.outer { border: 1.5px solid rgba(255, 255, 255, 0.7); }
+    .legend-dot.inner { border: 1px solid rgba(255, 255, 255, 0.35); }
+    .legend-line { width: 7px; height: 1.5px; background: rgba(255, 255, 255, 0.55); flex-shrink: 0; }
+
+    #overlay-svg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    body.ui-hidden #overlay-svg,
+    body.ui-hidden .handle,
+    body.ui-hidden .toolbar,
+    body.ui-hidden .align-panel,
+    body.ui-hidden .hint {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #drag-poly {
+      fill: transparent;
+      stroke: rgba(255, 255, 255, 0.32);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+      pointer-events: auto;
+      cursor: move;
+    }
+
+    .handle {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      margin-left: -8px;
+      margin-top: -8px;
+      border: 1.5px solid #ffffff;
+      background: rgba(0, 0, 0, 0.75);
+      border-radius: 50%;
+      z-index: 20;
+      cursor: grab;
+      transition: transform 0.1s ease, background 0.1s ease;
+    }
+
+    .handle:hover,
+    .handle.is-active {
+      background: #ffffff;
+      transform: scale(1.25);
+    }
+
+    /* === ALIGN PANEL (ALLEEN ZICHTBAAR BIJ [K]) === */
+    .align-panel {
+      position: fixed;
+      left: 50%;
+      bottom: 66px;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px;
+      background: rgba(0, 0, 0, 0.92);
+      border: 1px solid rgba(255, 80, 80, 0.55);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    body.align-mode .align-panel { display: flex; }
+
+    .align-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .align-item input[type="range"] {
+      width: 82px;
+      accent-color: #ff4d4d;
+      cursor: pointer;
+    }
+
+    /* === COMPACTE TOOLBAR === */
+    .toolbar {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      background: rgba(0, 0, 0, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.72);
+      font-family: inherit;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.5); }
+    .btn.is-active { color: #000000; background: #ffffff; border-color: #ffffff; }
+    .btn.is-align { color: #ffffff; background: #cc2929; border-color: #ff4d4d; }
+
+    .sep { width: 1px; height: 14px; background: rgba(255, 255, 255, 0.16); margin: 0 3px; }
+    #covers-input { display: none; }
+
+    .hint {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 30;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.34);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="show-guide">
+
+  <div class="hint">
+    [H] Hide · [F] FS · [V] Mode · [K] Align · [L] Lines · [C] Color · [G] Grid · [+/-] Zoom · [Space] Pause
+  </div>
+
+  <video id="player" autoplay muted loop playsinline></video>
+
+  <svg id="callout-layer"></svg>
+
+  <div id="side-hud">
+    <div id="year-display">1995</div>
+    <div class="legend-rule"></div>
+    <div class="legend-list">
+      <div class="legend-row"><span class="legend-dot outer"></span><span>Outer · Side A</span></div>
+      <div class="legend-row"><span class="legend-dot inner"></span><span>Inner · Side B</span></div>
+      <div class="legend-row"><span class="legend-line"></span><span>Arc · Track dur</span></div>
+    </div>
+  </div>
+
+  <div id="quad">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+    <svg id="guide" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="1916" height="1076" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+      <line x1="960" y1="0" x2="960" y2="1080" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+      <line x1="0" y1="540" x2="1920" y2="540" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <svg id="overlay-svg">
+    <polygon id="drag-poly" points="0,0 100,0 100,100 0,100"></polygon>
+  </svg>
+  <div class="handle" data-corner="0"></div>
+  <div class="handle" data-corner="1"></div>
+  <div class="handle" data-corner="2"></div>
+  <div class="handle" data-corner="3"></div>
+
+  <div class="align-panel">
+    <label class="align-item">Spread X <input type="range" id="sl-sx" min="0.12" max="0.24" step="0.002"></label>
+    <label class="align-item">Spread Y <input type="range" id="sl-sy" min="0.20" max="0.45" step="0.002"></label>
+    <label class="align-item">Shift Y <input type="range" id="sl-oy" min="0.40" max="0.60" step="0.002"></label>
+    <label class="align-item">Size <input type="range" id="sl-rad" min="80" max="200" step="1"></label>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="btn-prev">◀</button>
+    <button class="btn" id="btn-next">▶</button>
+    <button class="btn" id="btn-play">Pause</button>
+
+    <div class="sep"></div>
+
+    <button class="btn is-active" id="btn-mode">Story</button>
+    <button class="btn" id="btn-load-covers">+ Covers</button>
+    <input type="file" id="covers-input" webkitdirectory multiple>
+    <button class="btn is-active" id="btn-style">Stutter</button>
+    <button class="btn" data-fps="4">4</button>
+    <button class="btn is-active" data-fps="8">8</button>
+    <button class="btn" data-fps="10">10</button>
+
+    <div class="sep"></div>
+
+    <button class="btn" id="btn-align">Align [K]</button>
+    <button class="btn is-active" data-preset="1">P1</button>
+    <button class="btn" data-preset="2">P2</button>
+    <button class="btn" id="btn-scale-down">-</button>
+    <button class="btn" id="btn-scale-up">+</button>
+    <button class="btn" id="btn-reset">Reset</button>
+
+    <div class="sep"></div>
+
+    <button class="btn" id="btn-hide">Hide [H]</button>
+  </div>
+
+  <script>
+    const W = 1920;
+    const H = 1080;
+    const YEARS = [1995, 2000, 2005, 2010, 2015, 2020, 2025];
+
+    // === STORY-COMPOSITIE TIMING (19s TOTAAL PER JAAR) ===
+    const STORY_DATA_MS    = 10000; // 0  - 10s: alleen cirkels + jaartal + data
+    const STORY_BUILD_MS   = 5000;  // 10 - 15s: covers breken 1 voor 1 door (elke ~0.5s een schijf erbij)
+    const STORY_HOLD_MS    = 4000;  // 15 - 19s: alle 10 schijven spelen vol door als cover-sequence
+    const STORY_HUD_FADE   = 11500; // 11.5s: jaartal & lijntjes faden zacht weg zodra de opbouw loopt
+    const STORY_TOTAL_MS   = STORY_DATA_MS + STORY_BUILD_MS + STORY_HOLD_MS;
+
+    let discCfg = {
+      spreadX: 0.195,
+      spreadY: 0.34,
+      offsetY: 0.51,
+      radius: 142
+    };
+
+    try {
+      const savedCfg = localStorage.getItem("overdub_disc_cfg");
+      if (savedCfg) discCfg = { ...discCfg, ...JSON.parse(savedCfg) };
+    } catch {}
+
+    function getDiscCols() {
+      const s = discCfg.spreadX;
+      return [0.5 - 2 * s, 0.5 - s, 0.5, 0.5 + s, 0.5 + 2 * s];
+    }
+
+    function getDiscRows() {
+      return [discCfg.offsetY - discCfg.spreadY / 2, discCfg.offsetY + discCfg.spreadY / 2];
+    }
+
+    const DISC_META = {
+      1995: ["2 TRK · 18:10", "2 TRK · 17:45", "2 TRK · 19:20", "2 TRK · 16:50", "4 TRK · 22:15", "2 TRK · 17:05", "3 TRK · 20:40", "4 TRK · 21:30", "3 TRK · 18:55", "2 TRK · 15:40"],
+      2000: ["2 TRK · 16:20", "4 TRK · 23:10", "4 TRK · 22:40", "2 TRK · 19:50", "3 TRK · 21:15", "4 TRK · 24:05", "4 TRK · 20:30", "3 TRK · 19:10", "4 TRK · 23:45", "4 TRK · 22:20"],
+      2005: ["3 TRK · 22:10", "3 TRK · 21:35", "3 TRK · 20:50", "4 TRK · 23:25", "3 TRK · 21:00", "4 TRK · 22:45", "4 TRK · 20:15", "2 TRK · 14:30", "2 TRK · 18:40", "4 TRK · 24:10"],
+      2010: ["4 TRK · 25:20", "3 TRK · 22:50", "4 TRK · 24:15", "4 TRK · 26:10", "3 TRK · 21:40", "2 TRK · 19:30", "4 TRK · 23:55", "4 TRK · 27:10", "3 TRK · 19:45", "3 TRK · 20:20"],
+      2015: ["4 TRK · 24:30", "4 TRK · 23:15", "3 TRK · 19:50", "4 TRK · 25:10", "4 TRK · 21:40", "4 TRK · 22:55", "4 TRK · 23:20", "4 TRK · 24:45", "4 TRK · 22:10", "4 TRK · 23:35"],
+      2020: ["4 TRK · 21:50", "4 TRK · 24:10", "4 TRK · 22:30", "3 TRK · 19:40", "4 TRK · 23:15", "4 TRK · 24:20", "4 TRK · 21:35", "4 TRK · 23:50", "4 TRK · 22:05", "4 TRK · 24:00"],
+      2025: ["4 TRK · 23:40", "4 TRK · 22:15", "2 TRK · 17:30", "2 TRK · 15:20", "2 TRK · 18:05", "2 TRK · 17:50", "2 TRK · 19:15", "2 TRK · 16:40", "4 TRK · 24:10", "4 TRK · 21:55"]
+    };
+
+    const quad = document.getElementById("quad");
+    const player = document.getElementById("player");
+    const stage = document.getElementById("stage");
+    const ctx = stage.getContext("2d");
+    const dragPoly = document.getElementById("drag-poly");
+    const handles = Array.from(document.querySelectorAll(".handle"));
+    const sideHud = document.getElementById("side-hud");
+    const yearDisplay = document.getElementById("year-display");
+    const calloutLayer = document.getElementById("callout-layer");
+
+    let activePreset = "1";
+    let activeCorner = null;
+    let corners = getDefaultCorners();
+    let currentH = [1, 0, 0, 0, 1, 0, 0, 0];
+
+    let yearIndex = 0;
+    let isPaused = false;
+    let isTransitioning = false;
+    let alignMode = false;
+    let elapsedMs = 0;
+    let lastTick = performance.now();
+    let transitionTimers = [];
+
+    const MODES = ["story", "circles", "covers"];
+    let visualMode = "story";
+    let coverStyle = "stutter";
+    let coverFps = 8;
+    let coversColor = false;
+    let coverImages = [];
+    let stutterAccumMs = 0;
+    let storyOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+    const discStates = Array.from({ length: 10 }, (_, idx) => ({
+      img: null,
+      phase: (idx * 0.13) % 1
+    }));
+
+    function shuffleStoryOrder() {
+      storyOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+      for (let i = storyOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [storyOrder[i], storyOrder[j]] = [storyOrder[j], storyOrder[i]];
+      }
+    }
+
+    function getDiscCenters() {
+      const cols = getDiscCols();
+      const rows = getDiscRows();
+      const pts = [];
+      rows.forEach((ry) => cols.forEach((cx) => pts.push({ x: cx * W, y: ry * H })));
+      return pts;
+    }
+
+    function pickRandomCover(excludeImg) {
+      if (!coverImages.length) return null;
+      if (coverImages.length === 1) return coverImages[0];
+      let next = coverImages[Math.floor(Math.random() * coverImages.length)];
+      if (next === excludeImg) next = coverImages[Math.floor(Math.random() * coverImages.length)];
+      return next;
+    }
+
+    function drawAlignTargets() {
+      const pts = getDiscCenters();
+      ctx.save();
+      ctx.strokeStyle = "#ff3b3b";
+      ctx.lineWidth = 3;
+      pts.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, discCfg.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#ff3b3b";
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawSingleDisc(pt, img, alpha, clearBg = false) {
+      if (!img || !img.complete || !img.naturalWidth || alpha <= 0.01) return;
+      const rad = discCfg.radius;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      const side = Math.min(iw, ih);
+      const sx = (iw - side) / 2;
+      const sy = (ih - side) / 2;
+      const diam = rad * 2;
+
+      ctx.save();
+      if (clearBg) {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, rad + 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#000000";
+        ctx.fill();
+      }
+      ctx.globalAlpha = alpha;
+      ctx.filter = coversColor
+        ? "contrast(1.15) brightness(0.95)"
+        : "grayscale(1) contrast(1.6) brightness(0.85)";
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(img, sx, sy, side, side, pt.x - rad, pt.y - rad, diam, diam);
+
+      ctx.filter = "none";
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+      ctx.fillStyle = "#000000";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawVideoFrame() {
+      ctx.clearRect(0, 0, W, H);
+      if (player.readyState >= 2) {
+        ctx.drawImage(player, 0, 0, W, H);
+      }
+      if (alignMode) drawAlignTargets();
+    }
+
+    function drawPlaceholders() {
+      ctx.clearRect(0, 0, W, H);
+      const pts = getDiscCenters();
+      pts.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, discCfg.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+      if (alignMode) drawAlignTargets();
+    }
+
+    function stepStutterImages() {
+      for (let i = 0; i < discStates.length; i++) {
+        discStates[i].img = pickRandomCover(discStates[i].img);
+      }
+    }
+
+    function drawCoversFull(dtMs, shouldStepStutter) {
+      if (!coverImages.length) { drawPlaceholders(); return; }
+      ctx.clearRect(0, 0, W, H);
+      const pts = getDiscCenters();
+
+      if (coverStyle === "stutter") {
+        if (shouldStepStutter) stepStutterImages();
+        for (let i = 0; i < discStates.length; i++) {
+          if (!discStates[i].img) discStates[i].img = pickRandomCover(null);
+          drawSingleDisc(pts[i], discStates[i].img, 1, false);
+        }
+      } else {
+        const cycleMs = coverFps === 4 ? 1150 : (coverFps === 8 ? 720 : 520);
+        const step = dtMs / cycleMs;
+        for (let i = 0; i < discStates.length; i++) {
+          const d = discStates[i];
+          const prevPhase = d.phase;
+          d.phase = (d.phase + step) % 1;
+          if (!d.img || d.phase < prevPhase) d.img = pickRandomCover(d.img);
+          const alpha = Math.sin(d.phase * Math.PI);
+          drawSingleDisc(pts[i], d.img, Math.pow(alpha, 0.85), false);
+        }
+      }
+
+      if (alignMode) drawAlignTargets();
+    }
+
+    // === STORY-CYCLUS: 10s CIRKELS -> 5s LANGZAME OPBOUW -> 4s VOLLEDIG ARCHIEF ===
+    function drawStoryFrame(dtMs, shouldStepStutter) {
+      ctx.clearRect(0, 0, W, H);
+      if (player.readyState >= 2) {
+        ctx.drawImage(player, 0, 0, W, H);
+      }
+
+      const hasCovers = coverImages.length > 0;
+      const inBreakout = elapsedMs >= STORY_DATA_MS && hasCovers;
+      document.body.classList.toggle("hide-all-text", elapsedMs >= STORY_HUD_FADE && hasCovers);
+
+      if (inBreakout) {
+        const buildProgress = Math.min(1, (elapsedMs - STORY_DATA_MS) / STORY_BUILD_MS);
+        // Bouwt rustig op van 1 schijf naar alle 10 schijven over 5 seconden
+        const activeCount = Math.min(10, Math.floor(buildProgress * 10) + 1);
+        const pts = getDiscCenters();
+
+        if (coverStyle === "stutter") {
+          if (shouldStepStutter) stepStutterImages();
+          for (let k = 0; k < activeCount; k++) {
+            const idx = storyOrder[k];
+            if (!discStates[idx].img) discStates[idx].img = pickRandomCover(null);
+            drawSingleDisc(pts[idx], discStates[idx].img, 1, true);
+          }
+        } else {
+          const cycleMs = coverFps === 4 ? 1150 : (coverFps === 8 ? 720 : 520);
+          const step = dtMs / cycleMs;
+          for (let k = 0; k < activeCount; k++) {
+            const idx = storyOrder[k];
+            const d = discStates[idx];
+            const prevPhase = d.phase;
+            d.phase = (d.phase + step) % 1;
+            if (!d.img || d.phase < prevPhase) d.img = pickRandomCover(d.img);
+            const alpha = Math.sin(d.phase * Math.PI);
+            drawSingleDisc(pts[idx], d.img, Math.pow(alpha, 0.85), true);
+          }
+        }
+      }
+
+      if (alignMode) drawAlignTargets();
+    }
+
+    function getDefaultCorners() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scale = Math.min((vw * 0.72) / W, (vh * 0.56) / H);
+      const dw = W * scale;
+      const dh = H * scale;
+      const ox = (vw - dw) / 2;
+      const oy = (vh - dh) / 2;
+      return [
+        { x: ox, y: oy },
+        { x: ox + dw, y: oy },
+        { x: ox + dw, y: oy + dh },
+        { x: ox, y: oy + dh }
+      ];
+    }
+
+    function solveLinearSystem(A, b) {
+      const n = b.length;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let col = 0; col < n; col++) {
+        let maxRow = col;
+        for (let r = col + 1; r < n; r++) {
+          if (Math.abs(M[r][col]) > Math.abs(M[maxRow][col])) maxRow = r;
+        }
+        [M[col], M[maxRow]] = [M[maxRow], M[col]];
+        const pivot = M[col][col];
+        if (Math.abs(pivot) < 1e-12) continue;
+        for (let j = col; j <= n; j++) M[col][j] /= pivot;
+        for (let r = 0; r < n; r++) {
+          if (r === col) continue;
+          const f = M[r][col];
+          for (let j = col; j <= n; j++) M[r][j] -= f * M[col][j];
+        }
+      }
+      return M.map((row) => row[n]);
+    }
+
+    function computeHomography(dst) {
+      const src = [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: W, y: H }, { x: 0, y: H }];
+      const A = [], b = [];
+      for (let i = 0; i < 4; i++) {
+        const sx = src[i].x, sy = src[i].y, dx = dst[i].x, dy = dst[i].y;
+        A.push([sx, sy, 1, 0, 0, 0, -dx * sx, -dx * sy]); b.push(dx);
+        A.push([0, 0, 0, sx, sy, 1, -dy * sx, -dy * sy]); b.push(dy);
+      }
+      return solveLinearSystem(A, b);
+    }
+
+    function mapPoint(sx, sy) {
+      const h = currentH;
+      const w = h[6] * sx + h[7] * sy + 1;
+      return {
+        x: (h[0] * sx + h[1] * sy + h[2]) / w,
+        y: (h[3] * sx + h[4] * sy + h[5]) / w
+      };
+    }
+
+    function updateCallouts() {
+      const year = YEARS[yearIndex];
+      const meta = DISC_META[year] || [];
+      const pts = getDiscCenters();
+      let svgHtml = "";
+
+      pts.forEach((p, idx) => {
+        const isTop = idx < 5;
+        const dir = isTop ? -1 : 1;
+        const label = meta[idx] || "";
+        const pEdge = mapPoint(p.x, p.y + dir * (discCfg.radius + 4));
+        const tipY = pEdge.y + dir * 65;
+        const textY = tipY + dir * 14;
+
+        svgHtml += `
+          <line x1="${pEdge.x.toFixed(1)}" y1="${pEdge.y.toFixed(1)}"
+                x2="${pEdge.x.toFixed(1)}" y2="${tipY.toFixed(1)}"
+                stroke="rgba(255,255,255,0.42)" stroke-width="1"/>
+          <circle cx="${pEdge.x.toFixed(1)}" cy="${pEdge.y.toFixed(1)}" r="2" fill="rgba(255,255,255,0.7)"/>
+          <text x="${pEdge.x.toFixed(1)}" y="${textY.toFixed(1)}"
+                dominant-baseline="central" text-anchor="middle" fill="rgba(255,255,255,0.68)"
+                font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.06em">${label}</text>
+        `;
+      });
+
+      calloutLayer.innerHTML = svgHtml;
+    }
+
+    function positionSideHud() {
+      const pts = getDiscCenters();
+      const topLeftDisc = mapPoint(pts[0].x - discCfg.radius, pts[0].y - discCfg.radius);
+      const hudX = Math.max(24, topLeftDisc.x - 208);
+      const hudY = Math.max(28, topLeftDisc.y + 6);
+      sideHud.style.left = `${hudX.toFixed(1)}px`;
+      sideHud.style.top = `${hudY.toFixed(1)}px`;
+    }
+
+    function clearTransitionTimers() {
+      transitionTimers.forEach((id) => clearTimeout(id));
+      transitionTimers = [];
+    }
+
+    function transitionToYear(nextIndex, immediate = false) {
+      clearTransitionTimers();
+      const targetIndex = (nextIndex + YEARS.length) % YEARS.length;
+      const targetYear = YEARS[targetIndex];
+
+      if (immediate) {
+        yearIndex = targetIndex;
+        elapsedMs = 0;
+        isTransitioning = false;
+        shuffleStoryOrder();
+        document.body.classList.remove("is-blackout");
+        if (visualMode !== "covers") document.body.classList.remove("hide-all-text");
+        yearDisplay.textContent = targetYear;
+        player.src = `assets/visuals/circles_${targetYear}.mp4`;
+        player.load();
+        if (!isPaused) player.play().catch(() => {});
+        updateCallouts();
+        return;
+      }
+
+      isTransitioning = true;
+      document.body.classList.add("is-blackout");
+
+      transitionTimers.push(setTimeout(() => {
+        yearIndex = targetIndex;
+        elapsedMs = 0;
+        shuffleStoryOrder();
+        yearDisplay.textContent = targetYear;
+        player.src = `assets/visuals/circles_${targetYear}.mp4`;
+        player.load();
+        if (!isPaused) player.play().catch(() => {});
+        updateCallouts();
+        if (visualMode !== "covers") document.body.classList.remove("hide-all-text");
+      }, 650));
+
+      transitionTimers.push(setTimeout(() => {
+        document.body.classList.remove("is-blackout");
+        isTransitioning = false;
+      }, 1050));
+    }
+
+    function render() {
+      currentH = computeHomography(corners);
+      const h = currentH;
+      const m = [
+        h[0], h[3], 0, h[6],
+        h[1], h[4], 0, h[7],
+        0,    0,    1, 0,
+        h[2], h[5], 0, 1
+      ];
+      quad.style.transform = `matrix3d(${m.map((v) => Number(v.toFixed(10))).join(",")})`;
+
+      handles.forEach((el, i) => {
+        el.style.left = `${corners[i].x}px`;
+        el.style.top = `${corners[i].y}px`;
+        el.classList.toggle("is-active", activeCorner === i);
+      });
+
+      dragPoly.setAttribute("points", corners.map((c) => `${c.x},${c.y}`).join(" "));
+      updateCallouts();
+      positionSideHud();
+    }
+
+    function tick(now) {
+      const dt = Math.min(100, now - lastTick);
+      lastTick = now;
+
+      let shouldStepStutter = false;
+      if (!isPaused) {
+        stutterAccumMs += dt;
+        const interval = 1000 / coverFps;
+        if (stutterAccumMs >= interval) {
+          stutterAccumMs %= interval;
+          shouldStepStutter = true;
+        }
+      }
+
+      if (visualMode === "story") {
+        drawStoryFrame(isPaused ? 0 : dt, shouldStepStutter);
+      } else if (visualMode === "circles") {
+        drawVideoFrame();
+      } else {
+        drawCoversFull(isPaused ? 0 : dt, shouldStepStutter);
+      }
+
+      // Alleen automatisch doordraaien in Story-modus (Circles & Covers zijn 100% handmatig)
+      if (!isPaused && !isTransitioning && visualMode === "story") {
+        elapsedMs += dt;
+        if (elapsedMs >= STORY_TOTAL_MS) {
+          transitionToYear(yearIndex + 1, false);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    // === ALIGN SLIDERS ===
+    const slSx = document.getElementById("sl-sx");
+    const slSy = document.getElementById("sl-sy");
+    const slOy = document.getElementById("sl-oy");
+    const slRad = document.getElementById("sl-rad");
+    const btnAlign = document.getElementById("btn-align");
+
+    slSx.value = discCfg.spreadX;
+    slSy.value = discCfg.spreadY;
+    slOy.value = discCfg.offsetY;
+    slRad.value = discCfg.radius;
+
+    function onAlignChange() {
+      discCfg.spreadX = Number(slSx.value);
+      discCfg.spreadY = Number(slSy.value);
+      discCfg.offsetY = Number(slOy.value);
+      discCfg.radius = Number(slRad.value);
+      localStorage.setItem("overdub_disc_cfg", JSON.stringify(discCfg));
+      updateCallouts();
+      positionSideHud();
+    }
+
+    [slSx, slSy, slOy, slRad].forEach((el) => el.addEventListener("input", onAlignChange));
+
+    function toggleAlign() {
+      alignMode = !alignMode;
+      document.body.classList.toggle("align-mode", alignMode);
+      btnAlign.classList.toggle("is-align", alignMode);
+    }
+    btnAlign.addEventListener("click", toggleAlign);
+
+    function scaleQuad(factor) {
+      const cx = corners.reduce((s, c) => s + c.x, 0) / 4;
+      const cy = corners.reduce((s, c) => s + c.y, 0) / 4;
+      corners = corners.map((c) => ({ x: cx + (c.x - cx) * factor, y: cy + (c.y - cy) * factor }));
+      render();
+      savePreset();
+    }
+
+    document.getElementById("btn-scale-up").addEventListener("click", () => scaleQuad(1.03));
+    document.getElementById("btn-scale-down").addEventListener("click", () => scaleQuad(0.97));
+
+    const btnMode = document.getElementById("btn-mode");
+    const btnLoadCovers = document.getElementById("btn-load-covers");
+    const coversInput = document.getElementById("covers-input");
+    const btnStyle = document.getElementById("btn-style");
+    const btnPlay = document.getElementById("btn-play");
+
+    function cycleMode() {
+      const nextIdx = (MODES.indexOf(visualMode) + 1) % MODES.length;
+      visualMode = MODES[nextIdx];
+      const labelMap = { story: "Story", circles: "Circles", covers: "Covers" };
+      btnMode.textContent = labelMap[visualMode];
+      document.body.classList.toggle("hide-all-text", visualMode === "covers");
+      if (visualMode === "story") elapsedMs = 0;
+      if (visualMode !== "covers" && !isPaused) player.play().catch(() => {});
+    }
+    btnMode.addEventListener("click", cycleMode);
+
+    function toggleStyle() {
+      coverStyle = coverStyle === "stutter" ? "fade" : "stutter";
+      btnStyle.textContent = coverStyle === "stutter" ? "Stutter" : "Fade";
+    }
+    btnStyle.addEventListener("click", toggleStyle);
+
+    btnLoadCovers.addEventListener("click", () => coversInput.click());
+    coversInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files).filter((f) => f.type.startsWith("image/"));
+      if (!files.length) return;
+      coverImages = files.map((file) => {
+        const img = new Image();
+        img.src = URL.createObjectURL(file);
+        return img;
+      });
+      btnLoadCovers.textContent = `Covers (${coverImages.length})`;
+      discStates.forEach((d, idx) => { d.img = null; d.phase = (idx * 0.13) % 1; });
+    });
+
+    document.querySelectorAll("[data-fps]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        coverFps = Number(btn.dataset.fps);
+        document.querySelectorAll("[data-fps]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      });
+    });
+
+    function savePreset() {
+      localStorage.setItem(`overdub_mapper_p${activePreset}`, JSON.stringify(corners));
+    }
+
+    function loadPreset(id) {
+      activePreset = String(id);
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.preset === activePreset);
+      });
+      const raw = localStorage.getItem(`overdub_mapper_p${activePreset}`);
+      if (raw) {
+        try { corners = JSON.parse(raw); } catch { corners = getDefaultCorners(); }
+      } else {
+        corners = getDefaultCorners();
+      }
+      render();
+    }
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => loadPreset(btn.dataset.preset));
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      corners = getDefaultCorners(); activeCorner = null; render(); savePreset();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => transitionToYear(yearIndex - 1, false));
+    document.getElementById("btn-next").addEventListener("click", () => transitionToYear(yearIndex + 1, false));
+
+    function togglePlay() {
+      isPaused = !isPaused;
+      if (isPaused) { player.pause(); btnPlay.textContent = "Play"; }
+      else { player.play().catch(() => {}); btnPlay.textContent = "Pause"; }
+    }
+    btnPlay.addEventListener("click", togglePlay);
+
+    function toggleUI() { document.body.classList.toggle("ui-hidden"); }
+    document.getElementById("btn-hide").addEventListener("click", toggleUI);
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    let dragMode = null, dragIndex = -1, startMouse = { x: 0, y: 0 }, startCorners = [];
+
+    handles.forEach((el) => {
+      el.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        dragMode = "corner";
+        dragIndex = Number(el.dataset.corner);
+        activeCorner = dragIndex;
+        startMouse = { x: e.clientX, y: e.clientY };
+        startCorners = corners.map((c) => ({ ...c }));
+        render();
+      });
+    });
+
+    dragPoly.addEventListener("pointerdown", (e) => {
+      dragMode = "all";
+      activeCorner = null;
+      startMouse = { x: e.clientX, y: e.clientY };
+      startCorners = corners.map((c) => ({ ...c }));
+      render();
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragMode) return;
+      const dx = e.clientX - startMouse.x;
+      const dy = e.clientY - startMouse.y;
+      if (dragMode === "corner") {
+        corners[dragIndex] = { x: startCorners[dragIndex].x + dx, y: startCorners[dragIndex].y + dy };
+      } else {
+        corners = startCorners.map((c) => ({ x: c.x + dx, y: c.y + dy }));
+      }
+      render();
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (!dragMode) return;
+      dragMode = null;
+      savePreset();
+    });
+
+    window.addEventListener("resize", () => {
+      render();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      if (k === "h") { toggleUI(); return; }
+      if (k === "f") { toggleFullscreen(); return; }
+      if (k === "v") { cycleMode(); return; }
+      if (k === "k") { toggleAlign(); return; }
+      if (k === "l") { document.body.classList.toggle("hide-callouts"); return; }
+      if (k === "c") { coversColor = !coversColor; return; }
+      if (k === "g") { document.body.classList.toggle("show-guide"); return; }
+      if (e.key === "+" || e.key === "=") { scaleQuad(1.03); return; }
+      if (e.key === "-" || e.key === "_") { scaleQuad(0.97); return; }
+      if (e.code === "Space") { e.preventDefault(); togglePlay(); return; }
+      if (k === "1" || k === "2") { loadPreset(k); return; }
+
+      const step = e.shiftKey ? 10 : 1;
+      let dx = 0, dy = 0;
+      if (e.key === "ArrowLeft") dx = -step;
+      if (e.key === "ArrowRight") dx = step;
+      if (e.key === "ArrowUp") dy = -step;
+      if (e.key === "ArrowDown") dy = step;
+      if (dx || dy) {
+        e.preventDefault();
+        if (activeCorner !== null) {
+          corners[activeCorner].x += dx; corners[activeCorner].y += dy;
+        } else {
+          corners = corners.map((c) => ({ x: c.x + dx, y: c.y + dy }));
+        }
+        render(); savePreset();
+      }
+    });
+
+    loadPreset("1");
+    transitionToYear(0, true);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
