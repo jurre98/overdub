@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Overdub — 1995-2025</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E">
 
   <!-- Fonts: Switzer + IBM Plex Mono -->
   <link rel="preconnect" href="https://api.fontshare.com">
@@ -15,6 +17,7 @@
 
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
   <!-- Achtergrondvideo launch page -->
@@ -109,11 +112,15 @@
               <div class="overview-label">01 / Description</div>
               <div class="overview-prose">
                 <p>
-                  This project was created during my internship at RNDR studio in The Hague. During the internship period, I've been working on a personal project that explores various aspects of visualizing data.
-                  My interest started by a video of Voltage Labs that described how techno lost its patience over time. This resonated with me, and I wanted to explore this idea further. I decided to focus on the dub-techno genre, which is known for its slow and hypnotic rhythms.
+                  This project was created during my internship at RNDR studio in The Hague. During the internship
+                  period, I've been working on a personal project that explores various aspects of visualizing data.
+                  My interest started by a video of Voltage Labs that described how techno lost its patience over time.
+                  This resonated with me, and I wanted to explore this idea further. I decided to focus on the
+                  dub-techno genre, which is known for its slow and hypnotic rhythms.
                 </p>
                 <p>
-                  The physical format of a 12-inch record hasn't changed in thirty years, yet the way dub-techno tracks are arranged across it has. This project tries to make those shifts visible.
+                  The physical format of a 12-inch record hasn't changed in thirty years, yet the way dub-techno tracks
+                  are arranged across it has. This project tries to make those shifts visible.
                 </p>
               </div>
             </section>
@@ -122,7 +129,8 @@
               <div class="overview-label">02 / Research Question</div>
               <div class="overview-prose">
                 <blockquote class="overview-question">
-                  How has the arrangement of time on dub-techno records changed over the past 30 years, while the physical format of the 12-inch record has remained the same?
+                  How has the arrangement of time on dub-techno records changed over the past 30 years, while the
+                  physical format of the 12-inch record has remained the same?
                 </blockquote>
               </div>
             </section>
@@ -137,7 +145,8 @@
                       <h3>Methodology</h3>
                       <p>
                         For this project, I wanted to explore how to collect, categorize and display data.
-                        The data was collected from the Discogs database. This collection of metadata includes the most-collected dub techno released on 12-inch vinyl between 1995 and 2025.
+                        The data was collected from the Discogs database. This collection of metadata includes the
+                        most-collected dub techno released on 12-inch vinyl between 1995 and 2025.
                       </p>
                     </div>
                   </li>
@@ -178,7 +187,8 @@
 
               <div class="overview-prose">
                 <p>
-                  Collected data from Discogs API and scraped with Google colab. The dataset contains the following columns: Year, Master Title, Side, Position, Track Title, Duration, Duration in Seconds.
+                  Collected data from Discogs API and scraped with Google colab. The dataset contains the following
+                  columns: Year, Master Title, Side, Position, Track Title, Duration, Duration in Seconds.
                 </p>
 
                 <div class="csv-wrap">
@@ -224,18 +234,16 @@
 
               <div class="overview-prose">
                 <p>
-                  The online tool RAWGraphs to give a first visual representation of the dataset. Sunburst charts were used to visualize the arrangement of tracks on the 12-inch records. The outer ring represents the releases, the middle ring represents the sides, and the inner ring represents the track durations.
+                  The online tool RAWGraphs to give a first visual representation of the dataset. Sunburst charts were
+                  used to visualize the arrangement of tracks on the 12-inch records. The outer ring represents the
+                  releases, the middle ring represents the sides, and the inner ring represents the track durations.
                 </p>
 
                 <div class="raw-single" id="raw-single">
                   <figure class="raw-figure">
                     <div class="raw-frame">
-                      <img
-                        id="raw-main-img"
-                        class="raw-img is-zoomable"
-                        src="assets/dataset/discogs_dubtechno_1995.png"
-                        alt="RAWGraphs sunburst 1995"
-                      >
+                      <img id="raw-main-img" class="raw-img is-zoomable" src="assets/dataset/discogs_dubtechno_1995.png"
+                        alt="RAWGraphs sunburst 1995">
                     </div>
                     <figcaption class="raw-caption">
                       <span id="raw-caption-title">FIG 01 — 1995 · Sunburst (Release / Side / Track duration)</span>
@@ -246,31 +254,38 @@
 
                 <div class="raw-grid" id="raw-grid" hidden>
                   <figure class="raw-card" data-year="1995">
-                    <div class="raw-frame"><img class="raw-img is-zoomable" src="assets/dataset/discogs_dubtechno_1995.png" alt="RAWGraphs 1995"></div>
+                    <div class="raw-frame"><img class="raw-img is-zoomable"
+                        src="assets/dataset/discogs_dubtechno_1995.png" alt="RAWGraphs 1995"></div>
                     <figcaption>1995</figcaption>
                   </figure>
                   <figure class="raw-card" data-year="2000">
-                    <div class="raw-frame"><img class="raw-img is-zoomable" src="assets/dataset/discogs_dubtechno_2000.png" alt="RAWGraphs 2000"></div>
+                    <div class="raw-frame"><img class="raw-img is-zoomable"
+                        src="assets/dataset/discogs_dubtechno_2000.png" alt="RAWGraphs 2000"></div>
                     <figcaption>2000</figcaption>
                   </figure>
                   <figure class="raw-card" data-year="2005">
-                    <div class="raw-frame"><img class="raw-img is-zoomable" src="assets/dataset/discogs_dubtechno_2005.png" alt="RAWGraphs 2005"></div>
+                    <div class="raw-frame"><img class="raw-img is-zoomable"
+                        src="assets/dataset/discogs_dubtechno_2005.png" alt="RAWGraphs 2005"></div>
                     <figcaption>2005</figcaption>
                   </figure>
                   <figure class="raw-card" data-year="2010">
-                    <div class="raw-frame"><img class="raw-img is-zoomable" src="assets/dataset/discogs_dubtechno_2010.png" alt="RAWGraphs 2010"></div>
+                    <div class="raw-frame"><img class="raw-img is-zoomable"
+                        src="assets/dataset/discogs_dubtechno_2010.png" alt="RAWGraphs 2010"></div>
                     <figcaption>2010</figcaption>
                   </figure>
                   <figure class="raw-card" data-year="2015">
-                    <div class="raw-frame"><img class="raw-img is-zoomable" src="assets/dataset/discogs_dubtechno_2015.png" alt="RAWGraphs 2015"></div>
+                    <div class="raw-frame"><img class="raw-img is-zoomable"
+                        src="assets/dataset/discogs_dubtechno_2015.png" alt="RAWGraphs 2015"></div>
                     <figcaption>2015</figcaption>
                   </figure>
                   <figure class="raw-card" data-year="2020">
-                    <div class="raw-frame"><img class="raw-img is-zoomable" src="assets/dataset/discogs_dubtechno_2020.png" alt="RAWGraphs 2020"></div>
+                    <div class="raw-frame"><img class="raw-img is-zoomable"
+                        src="assets/dataset/discogs_dubtechno_2020.png" alt="RAWGraphs 2020"></div>
                     <figcaption>2020</figcaption>
                   </figure>
                   <figure class="raw-card" data-year="2025">
-                    <div class="raw-frame"><img class="raw-img is-zoomable" src="assets/dataset/discogs_dubtechno_2025.png" alt="RAWGraphs 2025"></div>
+                    <div class="raw-frame"><img class="raw-img is-zoomable"
+                        src="assets/dataset/discogs_dubtechno_2025.png" alt="RAWGraphs 2025"></div>
                     <figcaption>2025</figcaption>
                   </figure>
                 </div>
@@ -282,11 +297,18 @@
               <div class="overview-label">03 / Observations</div>
               <div class="overview-prose">
                 <p>
-                  When looking at the data and the RAWgraphs visualizations from 1995 to 2025, a few things stood out. In 1995, many records only had one long track pressed on each side, sometimes over 10 or 12 minutes.
-                  Because there is less music pressed onto one side of a 12-inch record, the grooves within the vinyl can be cut wider, which gives the music a deeper bass and louder sound in the club.
-                  In 2025, this looks quite the opposite. Most newer album releases now have 5 or 6 shorter tracks (around 4 to 7 minutes). The only records in the 2025 dataset that still have a longplay track per side are reissues of older 90's records. Like the legends of Basic Channel.
-                  What fascinated me is that the physical size of the medium never changed, but the way time is used on it does.
-                  Instead of paying attention to one or two tracks per side, more material is used on the vinyl nowadays. Does this affect the musical quality on the record? And what does this say about our attention span within the clubculture?
+                  When looking at the data and the RAWgraphs visualizations from 1995 to 2025, a few things stood out.
+                  In 1995, many records only had one long track pressed on each side, sometimes over 10 or 12 minutes.
+                  Because there is less music pressed onto one side of a 12-inch record, the grooves within the vinyl
+                  can be cut wider, which gives the music a deeper bass and louder sound in the club.
+                  In 2025, this looks quite the opposite. Most newer album releases now have 5 or 6 shorter tracks
+                  (around 4 to 7 minutes). The only records in the 2025 dataset that still have a longplay track per
+                  side are reissues of older 90's records. Like the legends of Basic Channel.
+                  What fascinated me is that the physical size of the medium never changed, but the way time is used on
+                  it does.
+                  Instead of paying attention to one or two tracks per side, more material is used on the vinyl
+                  nowadays. Does this affect the musical quality on the record? And what does this say about our
+                  attention span within the clubculture?
                 </p>
               </div>
             </section>
@@ -324,29 +346,43 @@
                 </nav>
 
                 <div class="side-mode-switch" role="tablist" aria-label="Circles view mode">
-                  <button type="button" class="vis-mode-btn is-active" data-mode-group="circles" data-mode="visual">[Visual]</button>
-                  <button type="button" class="vis-mode-btn" data-mode-group="circles" data-mode="patch">TD Patch</button>
+                  <button type="button" class="vis-mode-btn is-active" data-mode-group="circles"
+                    data-mode="visual">[Visual]</button>
+                  <button type="button" class="vis-mode-btn" data-mode-group="circles" data-mode="patch">TD
+                    Patch</button>
                 </div>
               </div>
 
               <div class="overview-prose">
                 <p>
-                  Each release is mapped onto two concentric rings: the outer ring represents Side A and the inner ring represents Side B. A full 360-degree rotation equals 18 minutes (1,080 seconds at 33 1/3 RPM), where each arc length corresponds to a track's duration and the number of arcs shows the track count per side.
+                  Each release is mapped onto two concentric rings: the outer ring represents Side A and the inner ring
+                  represents Side B. A full 360-degree rotation equals 18 minutes (1,080 seconds at 33 1/3 RPM), where
+                  each arc length corresponds to a track's duration and the number of arcs shows the track count per
+                  side.
                 </p>
                 <p>
-                  Important note: empty space in the circle reflects unused time on the 18-minute scale, not physical ungrooved vinyl. On a real 12-inch record, wider groove spacing allows deeper bass and louder club playback—explaining why 1995 releases often fit fewer, longer tracks across a side.
+                  Important note: empty space in the circle reflects unused time on the 18-minute scale, not physical
+                  ungrooved vinyl. On a real 12-inch record, wider groove spacing allows deeper bass and louder club
+                  playback—explaining why 1995 releases often fit fewer, longer tracks across a side.
                 </p>
 
                 <!-- Visual paneel: alle 7 video's op elkaar voor glitch-vrije overgang -->
                 <div class="vis-panel" data-panel-group="circles" data-panel="visual">
                   <div class="circle-stage">
-                    <video class="circle-video is-zoomable is-active" data-year="1995" src="assets/visuals/circles_1995.mp4" muted loop playsinline preload="metadata"></video>
-                    <video class="circle-video is-zoomable" data-year="2000" src="assets/visuals/circles_2000.mp4" muted loop playsinline preload="metadata"></video>
-                    <video class="circle-video is-zoomable" data-year="2005" src="assets/visuals/circles_2005.mp4" muted loop playsinline preload="metadata"></video>
-                    <video class="circle-video is-zoomable" data-year="2010" src="assets/visuals/circles_2010.mp4" muted loop playsinline preload="metadata"></video>
-                    <video class="circle-video is-zoomable" data-year="2015" src="assets/visuals/circles_2015.mp4" muted loop playsinline preload="metadata"></video>
-                    <video class="circle-video is-zoomable" data-year="2020" src="assets/visuals/circles_2020.mp4" muted loop playsinline preload="metadata"></video>
-                    <video class="circle-video is-zoomable" data-year="2025" src="assets/visuals/circles_2025.mp4" muted loop playsinline preload="metadata"></video>
+                    <video class="circle-video is-zoomable is-active" data-year="1995"
+                      src="assets/visuals/circles_1995.mp4" muted loop playsinline preload="metadata"></video>
+                    <video class="circle-video is-zoomable" data-year="2000" src="assets/visuals/circles_2000.mp4" muted
+                      loop playsinline preload="metadata"></video>
+                    <video class="circle-video is-zoomable" data-year="2005" src="assets/visuals/circles_2005.mp4" muted
+                      loop playsinline preload="metadata"></video>
+                    <video class="circle-video is-zoomable" data-year="2010" src="assets/visuals/circles_2010.mp4" muted
+                      loop playsinline preload="metadata"></video>
+                    <video class="circle-video is-zoomable" data-year="2015" src="assets/visuals/circles_2015.mp4" muted
+                      loop playsinline preload="metadata"></video>
+                    <video class="circle-video is-zoomable" data-year="2020" src="assets/visuals/circles_2020.mp4" muted
+                      loop playsinline preload="metadata"></video>
+                    <video class="circle-video is-zoomable" data-year="2025" src="assets/visuals/circles_2025.mp4" muted
+                      loop playsinline preload="metadata"></video>
                   </div>
 
                   <div class="raw-caption">
@@ -359,7 +395,8 @@
                     <div class="legend-key">
                       <svg class="legend-icon" viewBox="0 0 40 40" aria-hidden="true">
                         <circle cx="20" cy="20" r="15" fill="none" stroke="#ffffff" stroke-width="2" />
-                        <circle cx="20" cy="20" r="9.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+                        <circle cx="20" cy="20" r="9.5" fill="none" stroke="rgba(255,255,255,0.22)"
+                          stroke-width="1.2" />
                       </svg>
                       <div class="legend-copy">
                         <span class="legend-title">Outer ring — Side A</span>
@@ -381,8 +418,10 @@
                     <div class="legend-key">
                       <svg class="legend-icon" viewBox="0 0 40 40" aria-hidden="true">
                         <circle cx="20" cy="20" r="14" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
-                        <path d="M 20 6 A 14 14 0 0 1 33.8 22.4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="butt" />
-                        <path d="M 31.2 28.4 A 14 14 0 0 1 22.8 33.7" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="2.2" stroke-linecap="butt" />
+                        <path d="M 20 6 A 14 14 0 0 1 33.8 22.4" fill="none" stroke="#ffffff" stroke-width="2.2"
+                          stroke-linecap="butt" />
+                        <path d="M 31.2 28.4 A 14 14 0 0 1 22.8 33.7" fill="none" stroke="rgba(255,255,255,0.58)"
+                          stroke-width="2.2" stroke-linecap="butt" />
                       </svg>
                       <div class="legend-copy">
                         <span class="legend-title">Arc length — Duration</span>
@@ -395,7 +434,8 @@
                 <!-- TouchDesigner Patch paneel -->
                 <div class="vis-panel" data-panel-group="circles" data-panel="patch" hidden>
                   <div class="patch-frame">
-                    <img class="patch-img is-zoomable" src="assets/visuals/patch_circles.png" alt="TouchDesigner patch — Circles">
+                    <img class="patch-img is-zoomable" src="assets/visuals/patch_circles.png"
+                      alt="TouchDesigner patch — Circles">
                   </div>
                   <div class="raw-caption">
                     <span>PATCH 01 — TouchDesigner network · Circles</span>
@@ -412,11 +452,16 @@
 
                 <div class="towers-intro-wrap">
                   <p class="towers-intro">
-                    Placing all seven year intervals side by side stacks each year's releases vertically into a comparative tower. Using the same 18-minute scale and arc durations as the circles—with white rings for Side A and colored rings for Side B—the vertical height and density make shifts in track count and track length immediately visible across 1995–2025.
+                    Placing all seven year intervals side by side stacks each year's releases vertically into a
+                    comparative tower. Using the same 18-minute scale and arc durations as the circles—with white rings
+                    for Side A and colored rings for Side B—the vertical height and density make shifts in track count
+                    and track length immediately visible across 1995–2025.
                   </p>
                   <div class="vis-mode-switch" role="tablist" aria-label="Towers view mode">
-                    <button type="button" class="vis-mode-btn is-active" data-mode-group="towers" data-mode="visual">[Visual]</button>
-                    <button type="button" class="vis-mode-btn" data-mode-group="towers" data-mode="patch">TD Patch</button>
+                    <button type="button" class="vis-mode-btn is-active" data-mode-group="towers"
+                      data-mode="visual">[Visual]</button>
+                    <button type="button" class="vis-mode-btn" data-mode-group="towers" data-mode="patch">TD
+                      Patch</button>
                   </div>
                 </div>
               </div>
@@ -426,43 +471,50 @@
                 <div class="towers-strip" id="towers-strip">
                   <figure class="tower-col">
                     <div class="tower-frame">
-                      <video class="tower-video is-zoomable" src="assets/visuals/towers_1995.mp4" muted loop playsinline preload="metadata"></video>
+                      <video class="tower-video is-zoomable" src="assets/visuals/towers_1995.mp4" muted loop playsinline
+                        preload="metadata"></video>
                     </div>
                     <figcaption class="tower-year">1995</figcaption>
                   </figure>
                   <figure class="tower-col">
                     <div class="tower-frame">
-                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2000.mp4" muted loop playsinline preload="metadata"></video>
+                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2000.mp4" muted loop playsinline
+                        preload="metadata"></video>
                     </div>
                     <figcaption class="tower-year">2000</figcaption>
                   </figure>
                   <figure class="tower-col">
                     <div class="tower-frame">
-                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2005.mp4" muted loop playsinline preload="metadata"></video>
+                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2005.mp4" muted loop playsinline
+                        preload="metadata"></video>
                     </div>
                     <figcaption class="tower-year">2005</figcaption>
                   </figure>
                   <figure class="tower-col">
                     <div class="tower-frame">
-                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2010.mp4" muted loop playsinline preload="metadata"></video>
+                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2010.mp4" muted loop playsinline
+                        preload="metadata"></video>
                     </div>
                     <figcaption class="tower-year">2010</figcaption>
                   </figure>
                   <figure class="tower-col">
                     <div class="tower-frame">
-                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2015.mp4" muted loop playsinline preload="metadata"></video>
+                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2015.mp4" muted loop playsinline
+                        preload="metadata"></video>
                     </div>
                     <figcaption class="tower-year">2015</figcaption>
                   </figure>
                   <figure class="tower-col">
                     <div class="tower-frame">
-                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2020.mp4" muted loop playsinline preload="metadata"></video>
+                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2020.mp4" muted loop playsinline
+                        preload="metadata"></video>
                     </div>
                     <figcaption class="tower-year">2020</figcaption>
                   </figure>
                   <figure class="tower-col">
                     <div class="tower-frame">
-                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2025.mp4" muted loop playsinline preload="metadata"></video>
+                      <video class="tower-video is-zoomable" src="assets/visuals/towers_2025.mp4" muted loop playsinline
+                        preload="metadata"></video>
                     </div>
                     <figcaption class="tower-year">2025</figcaption>
                   </figure>
@@ -478,7 +530,8 @@
                   <div class="legend-key">
                     <svg class="legend-icon" viewBox="0 0 40 40" aria-hidden="true">
                       <ellipse cx="20" cy="14" rx="13" ry="4.5" fill="none" stroke="#ffffff" stroke-width="2" />
-                      <ellipse cx="20" cy="25" rx="13" ry="4.5" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" />
+                      <ellipse cx="20" cy="25" rx="13" ry="4.5" fill="none" stroke="rgba(255,255,255,0.2)"
+                        stroke-width="1.2" />
                     </svg>
                     <div class="legend-copy">
                       <span class="legend-title">White ring — Side A</span>
@@ -488,7 +541,8 @@
 
                   <div class="legend-key">
                     <svg class="legend-icon" viewBox="0 0 40 40" aria-hidden="true">
-                      <ellipse cx="20" cy="14" rx="13" ry="4.5" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" />
+                      <ellipse cx="20" cy="14" rx="13" ry="4.5" fill="none" stroke="rgba(255,255,255,0.2)"
+                        stroke-width="1.2" />
                       <ellipse cx="20" cy="25" rx="13" ry="4.5" fill="none" stroke="#67e8f9" stroke-width="2" />
                     </svg>
                     <div class="legend-copy">
@@ -499,10 +553,13 @@
 
                   <div class="legend-key">
                     <svg class="legend-icon" viewBox="0 0 40 40" aria-hidden="true">
-                      <ellipse cx="20" cy="14" rx="13" ry="4.5" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+                      <ellipse cx="20" cy="14" rx="13" ry="4.5" fill="none" stroke="rgba(255,255,255,0.16)"
+                        stroke-width="1" />
                       <path d="M 7 14 A 13 4.5 0 1 1 28 17.6" fill="none" stroke="#ffffff" stroke-width="2" />
-                      <ellipse cx="20" cy="26" rx="13" ry="4.5" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
-                      <path d="M 7 26 A 13 4.5 0 0 1 19 21.5" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" />
+                      <ellipse cx="20" cy="26" rx="13" ry="4.5" fill="none" stroke="rgba(255,255,255,0.16)"
+                        stroke-width="1" />
+                      <path d="M 7 26 A 13 4.5 0 0 1 19 21.5" fill="none" stroke="rgba(255,255,255,0.65)"
+                        stroke-width="2" />
                     </svg>
                     <div class="legend-copy">
                       <span class="legend-title">Arc sweep — Duration</span>
@@ -516,9 +573,11 @@
                       <line x1="4" y1="8" x2="8" y2="8" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
                       <line x1="4" y1="32" x2="8" y2="32" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
                       <ellipse cx="23" cy="10" rx="11" ry="3.2" fill="none" stroke="#ffffff" stroke-width="1.3" />
-                      <ellipse cx="23" cy="16" rx="11" ry="3.2" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.3" />
+                      <ellipse cx="23" cy="16" rx="11" ry="3.2" fill="none" stroke="rgba(255,255,255,0.65)"
+                        stroke-width="1.3" />
                       <ellipse cx="23" cy="22" rx="11" ry="3.2" fill="none" stroke="#67e8f9" stroke-width="1.3" />
-                      <ellipse cx="23" cy="28" rx="11" ry="3.2" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" />
+                      <ellipse cx="23" cy="28" rx="11" ry="3.2" fill="none" stroke="rgba(255,255,255,0.45)"
+                        stroke-width="1.3" />
                     </svg>
                     <div class="legend-copy">
                       <span class="legend-title">Height — Track count</span>
@@ -531,7 +590,8 @@
               <!-- TouchDesigner Patch paneel -->
               <div class="vis-panel" data-panel-group="towers" data-panel="patch" hidden>
                 <div class="patch-frame">
-                  <img class="patch-img is-zoomable" src="assets/visuals/patch_towers.png" alt="TouchDesigner patch — Towers">
+                  <img class="patch-img is-zoomable" src="assets/visuals/patch_towers.png"
+                    alt="TouchDesigner patch — Towers">
                 </div>
                 <div class="raw-caption">
                   <span>PATCH 02 — TouchDesigner network · Towers</span>
@@ -547,7 +607,9 @@
                 <div class="overview-label">03 / Geospatial</div>
                 <div class="towers-intro-wrap">
                   <p class="towers-intro">
-                    All 70 releases mapped to their city of origin. Each city stacks its tracks vertically into a 3D ring tower — white rings for Side A, year-colored rings for Side B, with arc length scaled to track duration.
+                    All 70 releases mapped to their city of origin. Each city stacks its tracks vertically into a 3D
+                    ring tower — white rings for Side A, year-colored rings for Side B, with arc length scaled to track
+                    duration.
                   </p>
                 </div>
               </div>
@@ -567,9 +629,12 @@
                   </nav>
 
                   <div class="geomap-presets" aria-label="Camera presets">
-                    <button type="button" class="geomap-btn is-active" data-geo-preset="europe" data-geo-label="Europe">[Europe]</button>
-                    <button type="button" class="geomap-btn" data-geo-preset="transatlantic" data-geo-label="Transatlantic">Transatlantic</button>
-                    <button type="button" class="geomap-btn" data-geo-preset="global" data-geo-label="Global">Global</button>
+                    <button type="button" class="geomap-btn is-active" data-geo-preset="europe"
+                      data-geo-label="Europe">[Europe]</button>
+                    <button type="button" class="geomap-btn" data-geo-preset="transatlantic"
+                      data-geo-label="Transatlantic">Transatlantic</button>
+                    <button type="button" class="geomap-btn" data-geo-preset="global"
+                      data-geo-label="Global">Global</button>
                   </div>
                 </div>
 
@@ -589,7 +654,7 @@
           </div>
         </article>
 
-      <!-- B1: PROJECTION -->
+        <!-- B1: PROJECTION -->
         <article class="chapter-content" data-chapter="installation">
           <header class="chapter-header">
             <span class="chapter-num">Side B · B1</span>
@@ -597,9 +662,10 @@
             <p class="chapter-lead">
               A physical projection mapping of the data visualizations onto a 2 × 5 array of custom 3D-printed discs.
             </p>
-            <a href="mapper.html" target="_blank" style="display:inline-block; margin-top:20px; padding:10px 18px; border:1px solid rgba(255,255,255,0.45); color:#ffffff; text-decoration:none; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;">
-      Open Mapper →
-    </a>
+            <a href="mapper.html" target="_blank"
+              style="display:inline-block; margin-top:20px; padding:10px 18px; border:1px solid rgba(255,255,255,0.45); color:#ffffff; text-decoration:none; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;">
+              Open Mapper →
+            </a>
           </header>
 
           <div class="chapter-body">
@@ -608,8 +674,12 @@
               <div class="overview-label">01 / Setup</div>
               <div class="overview-prose">
                 <div class="proj-video-frame">
-                  <!-- Morgen: verwijder de placeholder-div en haal de video-tag uit de comments -->
-                  <video class="proj-video is-zoomable" src="assets/installations/installation.mp4" controls autoplay muted loop playsinline></video>
+                  <video class="proj-video is-zoomable" src="assets/installations/installation.mp4" controls autoplay
+                    loop playsinline onloadedmetadata="this.volume=0.25"></video>
+                </div>
+                <div
+                  style="margin-top:8px; font-family:'IBM Plex Mono', monospace; font-size:11px; opacity:0.55; letter-spacing:0.04em;">
+                  Audio: Rhythm &amp; Sound — Distance
                 </div>
                 <div class="raw-caption">
                   <span> Mapping· 2 × 5 circular array</span>
@@ -623,20 +693,23 @@
               <div class="overview-label">02 / 3D Model</div>
               <div class="overview-prose">
                 <p>
-                  The projection surfaces and modular frame were modeled in Onshape. Each disc is designed to catch the projected rings cleanly, connected by horizontal and vertical struts into a 2 × 5 array.
+                  The projection surfaces and modular frame were modeled in Onshape. Each disc is designed to catch the
+                  projected rings cleanly, connected by horizontal and vertical struts into a 2 × 5 array.
                 </p>
 
                 <div class="proj-grid">
                   <figure class="proj-card">
                     <div class="proj-frame">
-                      <img class="proj-img is-blueprint is-zoomable" src="assets/installations/array_onshape_front.png" alt="Onshape array front view">
+                      <img class="proj-img is-blueprint is-zoomable" src="assets/installations/array_onshape_front.png"
+                        alt="Onshape array front view">
                     </div>
                     <figcaption>01 — Array front (Onshape)</figcaption>
                   </figure>
 
                   <figure class="proj-card">
                     <div class="proj-frame">
-                      <img class="proj-img is-blueprint is-zoomable" src="assets/installations/array_onshape_back.png" alt="Onshape array back view">
+                      <img class="proj-img is-blueprint is-zoomable" src="assets/installations/array_onshape_back.png"
+                        alt="Onshape array back view">
                     </div>
                     <figcaption>02 — Array back (Onshape)</figcaption>
                   </figure>
@@ -645,21 +718,24 @@
                 <div class="proj-grid proj-grid-3">
                   <figure class="proj-card">
                     <div class="proj-frame">
-                      <img class="proj-img is-blueprint is-zoomable" src="assets/installations/disc_onshape.png" alt="Onshape single disc">
+                      <img class="proj-img is-blueprint is-zoomable" src="assets/installations/disc_onshape.png"
+                        alt="Onshape single disc">
                     </div>
                     <figcaption>03 — Disc geometry</figcaption>
                   </figure>
 
                   <figure class="proj-card">
                     <div class="proj-frame">
-                      <img class="proj-img is-blueprint is-zoomable" src="assets/installations/stick_horizontal.png" alt="Onshape horizontal strut">
+                      <img class="proj-img is-blueprint is-zoomable" src="assets/installations/stick_horizontal.png"
+                        alt="Onshape horizontal strut">
                     </div>
                     <figcaption>04 — Horizontal connector</figcaption>
                   </figure>
 
                   <figure class="proj-card">
                     <div class="proj-frame">
-                      <img class="proj-img is-blueprint is-zoomable" src="assets/installations/stick_vertical.png" alt="Onshape vertical strut">
+                      <img class="proj-img is-blueprint is-zoomable" src="assets/installations/stick_vertical.png"
+                        alt="Onshape vertical strut">
                     </div>
                     <figcaption>05 — Vertical connector</figcaption>
                   </figure>
@@ -672,20 +748,23 @@
               <div class="overview-label">03 / Fabrication</div>
               <div class="overview-prose">
                 <p>
-                  Ten identical discs and connectors were 3D-printed and assembled into the 2 × 5 array, forming a matte physical canvas for the projection.
+                  Ten identical discs and connectors were 3D-printed and assembled into the 2 × 5 array, forming a matte
+                  physical canvas for the projection.
                 </p>
 
                 <div class="proj-grid proj-grid-wide">
                   <figure class="proj-card">
                     <div class="proj-frame">
-                      <img class="proj-img is-zoomable" src="assets/installations/array_front.JPG" alt="3D-printed array front">
+                      <img class="proj-img is-zoomable" src="assets/installations/array_front.JPG"
+                        alt="3D-printed array front">
                     </div>
                     <figcaption>06 — Assembled array (front)</figcaption>
                   </figure>
 
                   <figure class="proj-card">
                     <div class="proj-frame">
-                      <img class="proj-img is-zoomable" src="assets/installations/array_back.JPG" alt="3D-printed array back">
+                      <img class="proj-img is-zoomable" src="assets/installations/array_back.JPG"
+                        alt="3D-printed array back">
                     </div>
                     <figcaption>07 — Assembled array (back)</figcaption>
                   </figure>
@@ -694,21 +773,24 @@
                 <div class="proj-grid proj-grid-3">
                   <figure class="proj-card">
                     <div class="proj-frame">
-                      <img class="proj-img is-zoomable" src="assets/installations/disc1.JPG" alt="3D-printed disc detail 1">
+                      <img class="proj-img is-zoomable" src="assets/installations/disc1.JPG"
+                        alt="3D-printed disc detail 1">
                     </div>
                     <figcaption>08 — Printed disc (detail 01)</figcaption>
                   </figure>
 
                   <figure class="proj-card">
                     <div class="proj-frame">
-                      <img class="proj-img is-zoomable" src="assets/installations/disc2.JPG" alt="3D-printed disc detail 2">
+                      <img class="proj-img is-zoomable" src="assets/installations/disc2.JPG"
+                        alt="3D-printed disc detail 2">
                     </div>
                     <figcaption>09 — Printed disc (detail 02)</figcaption>
                   </figure>
 
                   <figure class="proj-card">
                     <div class="proj-frame">
-                      <img class="proj-img is-zoomable" src="assets/installations/disc3.JPG" alt="3D-printed disc detail 3">
+                      <img class="proj-img is-zoomable" src="assets/installations/disc3.JPG"
+                        alt="3D-printed disc detail 3">
                     </div>
                     <figcaption>10 — Printed disc (detail 03)</figcaption>
                   </figure>
@@ -718,7 +800,7 @@
           </div>
         </article>
 
-      <!-- B2: REFLECTION -->
+        <!-- B2: REFLECTION -->
         <article class="chapter-content" data-chapter="reflections">
           <header class="chapter-header">
             <span class="chapter-num">Side B · B2</span>
@@ -733,10 +815,15 @@
               <div class="overview-label">01 / Process</div>
               <div class="overview-prose">
                 <p>
-                  This project helped me explore a structured methodology for working with data. I learned how to scrape, organize, and analyze a dataset with the goal of translating it into visuals. Whereas my creative process is usually quite chaotic and intuitive, this project made me rethink how I work by constantly evaluating my steps while exploring the data.
+                  This project helped me explore a structured methodology for working with data. I learned how to
+                  scrape, organize, and analyze a dataset with the goal of translating it into visuals. Whereas my
+                  creative process is usually quite chaotic and intuitive, this project made me rethink how I work by
+                  constantly evaluating my steps while exploring the data.
                 </p>
                 <p>
-                  Throughout the project, I had regular conversations with my internship supervisor to discuss the work and its direction. Those moments helped me zoom out and occasionally take a step back in order to move forward. One of the main challenges was finding a clear narrative within the collected data.
+                  Throughout the project, I had regular conversations with my internship supervisor to discuss the work
+                  and its direction. Those moments helped me zoom out and occasionally take a step back in order to move
+                  forward. One of the main challenges was finding a clear narrative within the collected data.
                 </p>
               </div>
             </section>
@@ -745,14 +832,17 @@
               <div class="overview-label">02 / Toolset</div>
               <div class="overview-prose">
                 <p>
-                  Over the past few years, I have been building a skillset across different tools such as TouchDesigner, Processing, and Three.js. Having a foundation in these environments helped a lot when visualizing the dataset—from quick prototyping to building the final visuals. Bringing that toolset together into practice was an exciting experience.
+                  Over the past few years, I have been building a skillset across different tools such as TouchDesigner,
+                  Processing, and Three.js. Having a foundation in these environments helped a lot when visualizing the
+                  dataset—from quick prototyping to building the final visuals. Bringing that toolset together into
+                  practice was an exciting experience.
                 </p>
               </div>
             </section>
           </div>
         </article>
 
-       <!-- B3: TRACKLIST -->
+        <!-- B3: TRACKLIST -->
         <article class="chapter-content" data-chapter="tracklist">
           <div class="tracklist-backdrop" aria-hidden="true"></div>
 
@@ -779,7 +869,7 @@
     <video id="lightbox-video" src="" autoplay muted loop playsinline hidden></video>
   </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="js/geo_data.js"></script>
   <script src="js/geomap.js"></script>
 
@@ -787,4 +877,5 @@
   <script src="js/main.js"></script>
   <script src="js/tracklist.js"></script>
 </body>
+
 </html>
